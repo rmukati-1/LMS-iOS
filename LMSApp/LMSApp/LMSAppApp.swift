@@ -11,7 +11,7 @@ import SwiftUI
 struct LMSAppApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            RootView()
         }
     }
 }
