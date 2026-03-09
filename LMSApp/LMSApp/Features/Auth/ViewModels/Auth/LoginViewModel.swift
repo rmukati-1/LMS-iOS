@@ -14,9 +14,14 @@ final class LoginViewModel: AuthViewModel {
     @Published var password: String = ""
     
     @Published var didLoginSuccessfully: Bool = false
+    @Published var bannerCenter: BannerCenter?
     
     private let authAPI = AuthAPI()
     private let keychain = KeychainManager.shared
+    
+    var isLoginButtonEnabled: Bool {
+        isValidEmail(email.trimmingCharacters(in: .whitespaces)) && !password.isEmpty && !isLoading
+    }
     
     func login() async {
             errorMessage = nil
@@ -39,10 +44,13 @@ final class LoginViewModel: AuthViewModel {
                 let response = try await authAPI.login(email: trimmedEmail, password: password)
                 try keychain.saveTokens(accessToken: response.accessToken, refreshToken: response.refreshToken)
                 didLoginSuccessfully = true
-            } catch let error as APIError {
-                errorMessage = error.message ?? error.localizedDescription
             } catch {
-                errorMessage = error.localizedDescription
+                let mapper = APIErrorBanner()
+                let result = mapper.mapToBanner(error)
+                errorMessage = result.title
+                if let bannerCenter = bannerCenter {
+                    bannerCenter.show(result)
+                }
             }
         }
         

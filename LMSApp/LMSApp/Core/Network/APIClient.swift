@@ -26,7 +26,7 @@ final class APIClient {
             headers: [String: String] = [:]
     ) async throws -> T {
         guard let url = URL(string: APIConfig.baseURL + path) else {
-            throw APIError(statusCode: nil, message: "Invalid URL", data: nil)
+            throw APIError(statusCode: nil, message: "Invalid URL", code: "INVALID_RESPONSE", data: nil)
         }
         
         var request = URLRequest(url: url)
@@ -42,22 +42,31 @@ final class APIClient {
             request.httpBody = try encoder.encode(AnyEncodable(body))
         }
         
-        let (data, response) = try await session.data(for: request)
-        
-        guard let http = response as? HTTPURLResponse else {
-            throw APIError(statusCode: nil, message: "Invalid response", data: data)
+        do {
+            let (data, response) = try await session.data(for: request)
+            
+            guard let http = response as? HTTPURLResponse else {
+                throw APIError(statusCode: nil, message: "Invalid response", code: "INVALID_RESPONSE", data: data)
+            }
+            
+            guard (200...299).contains(http.statusCode) else {
+                let env = try? decoder.decode(ErrorEnvelope.self, from: data)
+                throw APIError(
+                    statusCode: http.statusCode,
+                    message: env?.message ?? "Request failed",
+                    code: env?.code,
+                    data: data
+                )
+            }
+            
+            if T.self == EmptyResponse.self {
+                return EmptyResponse() as! T
+            }
+            return try decoder.decode(T.self, from: data)
+            
+        } catch let urlErr as URLError {
+            throw urlErr
         }
-        
-        guard (200...299).contains(http.statusCode) else {
-            let message = (try? decoder.decode([String: String].self, from: data))?["message"]
-            ?? (try? decoder.decode([String: String].self, from: data))?["error"]
-            throw APIError(statusCode: http.statusCode, message: message ?? "Request failed", data: data)
-        }
-        
-        if T.self == EmptyResponse.self {
-            return EmptyResponse() as! T
-        }
-        return try decoder.decode(T.self, from: data)
     }
 }
 

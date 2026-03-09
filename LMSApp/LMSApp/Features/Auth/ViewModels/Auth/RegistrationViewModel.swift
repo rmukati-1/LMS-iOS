@@ -16,9 +16,16 @@ final class RegistrationViewModel: AuthViewModel {
     @Published var name: String = ""
     
     @Published var didRegisterSuccessfully: Bool = false
+    @Published var bannerCenter: BannerCenter?
+    
+    
     
     private let authAPI = AuthAPI()
     private let keychain = KeychainManager.shared
+    
+    var isRegistrationButtonEnabled: Bool {
+        isValidEmail(email.trimmingCharacters(in: .whitespaces)) && isPasswordValid(password) && isPasswordEqualToConfirmPassword(password, confirmPassword) && !isLoading
+    }
     
     func register() async {
             errorMessage = nil
@@ -43,12 +50,18 @@ final class RegistrationViewModel: AuthViewModel {
             defer { isLoading = false }
             
             do {
-                let response = try await authAPI.register(name: name, email: email, password: password)
+                _ = try await authAPI.register(name: name, email: email, password: password)
                 didRegisterSuccessfully = true
-            } catch let error as APIError {
-                errorMessage = error.message ?? error.localizedDescription
+                if let bannerCenter = bannerCenter {
+                    bannerCenter.showAfterNavigation(SuccessBanners.registered)
+                }
             } catch {
-                errorMessage = error.localizedDescription
+                let mapper = APIErrorBanner()
+                let result = mapper.mapToBanner(error)
+                errorMessage = result.title
+                if let bannerCenter = bannerCenter {
+                    bannerCenter.show(result)
+                }
             }
         }
         

@@ -11,12 +11,18 @@ import Foundation
 final class ResetPasswordViewModel: AuthViewModel {
     
     @Published var newPassword: String = ""
+    @Published var newConfirmPassword: String = ""
     @Published var resetToken: String = ""
     
     @Published var didVerifySuccessfully: Bool = false
+    @Published var bannerCenter: BannerCenter?
     
     private let authAPI = AuthAPI()
     private let keychain = KeychainManager.shared
+    
+    var isResetPasswordButtonEnabled: Bool {
+        isPasswordValid(newPassword) && isPasswordEqualToConfirmPassword(newPassword, newConfirmPassword) && !isLoading
+    }
     
     func resetPasswordRequest() async {
             errorMessage = nil
@@ -32,10 +38,16 @@ final class ResetPasswordViewModel: AuthViewModel {
             do {
                 _ = try await authAPI.resetPassword(resetToken: resetToken, newPassword: newPassword)
                 didVerifySuccessfully = true
-            } catch let error as APIError {
-                errorMessage = error.message ?? error.localizedDescription
+                if let bannerCenter = bannerCenter {
+                    bannerCenter.showAfterNavigation(SuccessBanners.passwordReset)
+                }
             } catch {
-                errorMessage = error.localizedDescription
+                let mapper = APIErrorBanner()
+                let result = mapper.mapToBanner(error)
+                errorMessage = result.title
+                if let bannerCenter = bannerCenter {
+                    bannerCenter.show(result)
+                }
             }
         }
         

@@ -7,22 +7,6 @@
       <BreakpointProxy
          BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
          <BreakpointContent
-            uuid = "EFAE724B-051B-4692-833B-C01C6C69A0AD"
-            shouldBeEnabled = "Yes"
-            ignoreCount = "0"
-            continueAfterRunningActions = "No"
-            filePath = "LMSApp/Features/Auth/Views/Auth/Login.swift"
-            startingColumnNumber = "9223372036854775807"
-            endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "114"
-            endingLineNumber = "114"
-            landmarkName = "body"
-            landmarkType = "24">
-         </BreakpointContent>
-      </BreakpointProxy>
-      <BreakpointProxy
-         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
-         <BreakpointContent
             uuid = "47D287EF-E7DB-4DB1-9016-863C1E807555"
             shouldBeEnabled = "Yes"
             ignoreCount = "0"
@@ -30,8 +14,8 @@
             filePath = "LMSApp/Features/Auth/ViewModels/Auth/LoginViewModel.swift"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "22"
-            endingLineNumber = "22"
+            startingLineNumber = "27"
+            endingLineNumber = "27"
             landmarkName = "login()"
             landmarkType = "7">
          </BreakpointContent>
@@ -46,8 +30,8 @@
             filePath = "LMSApp/Features/Auth/ViewModels/Auth/LoginViewModel.swift"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "24"
-            endingLineNumber = "24"
+            startingLineNumber = "29"
+            endingLineNumber = "29"
             landmarkName = "login()"
             landmarkType = "7">
          </BreakpointContent>
@@ -62,8 +46,8 @@
             filePath = "LMSApp/Features/Auth/ViewModels/Auth/LoginViewModel.swift"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "28"
-            endingLineNumber = "28"
+            startingLineNumber = "33"
+            endingLineNumber = "33"
             landmarkName = "login()"
             landmarkType = "7">
          </BreakpointContent>
@@ -82,6 +66,36 @@
             endingLineNumber = "13"
             landmarkName = "login(email:password:)"
             landmarkType = "7">
+            <Locations>
+               <Location
+                  uuid = "4CCCF99A-5135-4ACE-9F3D-A1EF4024BA2E - c2dca71e3ea9124b"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "LMSApp.AuthAPI.login(email: Swift.String, password: Swift.String) async throws -&gt; LMSApp.LoginResponse"
+                  moduleName = "LMSApp.debug.dylib"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/rishabhmukatipro/LMS-Project/LMS-iOS/LMSApp/LMSApp/Core/Network/AutAPI.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "13"
+                  endingLineNumber = "13">
+               </Location>
+               <Location
+                  uuid = "4CCCF99A-5135-4ACE-9F3D-A1EF4024BA2E - b3ec9961bdc43374"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "(1) suspend resume partial function for LMSApp.AuthAPI.login(email: Swift.String, password: Swift.String) async throws -&gt; LMSApp.LoginResponse"
+                  moduleName = "LMSApp.debug.dylib"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/rishabhmukatipro/LMS-Project/LMS-iOS/LMSApp/LMSApp/Core/Network/AutAPI.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "13"
+                  endingLineNumber = "13">
+               </Location>
+            </Locations>
          </BreakpointContent>
       </BreakpointProxy>
       <BreakpointProxy
@@ -114,22 +128,80 @@
             endingLineNumber = "15"
             landmarkName = "login(email:password:)"
             landmarkType = "7">
+            <Locations>
+               <Location
+                  uuid = "68DCB10A-AB20-4FAE-ACA1-855782816BFC - b3ec9961bdc43336"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "(1) suspend resume partial function for LMSApp.AuthAPI.login(email: Swift.String, password: Swift.String) async throws -&gt; LMSApp.LoginResponse"
+                  moduleName = "LMSApp.debug.dylib"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/rishabhmukatipro/LMS-Project/LMS-iOS/LMSApp/LMSApp/Core/Network/AutAPI.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "15"
+                  endingLineNumber = "15">
+               </Location>
+               <Location
+                  uuid = "68DCB10A-AB20-4FAE-ACA1-855782816BFC - 957e889e7fca6a24"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "(2) await resume partial function for LMSApp.AuthAPI.login(email: Swift.String, password: Swift.String) async throws -&gt; LMSApp.LoginResponse"
+                  moduleName = "LMSApp.debug.dylib"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/rishabhmukatipro/LMS-Project/LMS-iOS/LMSApp/LMSApp/Core/Network/AutAPI.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "15"
+                  endingLineNumber = "15">
+               </Location>
+               <Location
+                  uuid = "68DCB10A-AB20-4FAE-ACA1-855782816BFC - 5a9d6adcb49f0f38"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "(3) suspend resume partial function for LMSApp.AuthAPI.login(email: Swift.String, password: Swift.String) async throws -&gt; LMSApp.LoginResponse"
+                  moduleName = "LMSApp.debug.dylib"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/rishabhmukatipro/LMS-Project/LMS-iOS/LMSApp/LMSApp/Core/Network/AutAPI.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "15"
+                  endingLineNumber = "15">
+               </Location>
+               <Location
+                  uuid = "68DCB10A-AB20-4FAE-ACA1-855782816BFC - 2eea5d620f0b693b"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "(4) suspend resume partial function for LMSApp.AuthAPI.login(email: Swift.String, password: Swift.String) async throws -&gt; LMSApp.LoginResponse"
+                  moduleName = "LMSApp.debug.dylib"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/rishabhmukatipro/LMS-Project/LMS-iOS/LMSApp/LMSApp/Core/Network/AutAPI.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "15"
+                  endingLineNumber = "15">
+               </Location>
+            </Locations>
          </BreakpointContent>
       </BreakpointProxy>
       <BreakpointProxy
          BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
          <BreakpointContent
-            uuid = "AB12857C-5E0D-49DC-ABB8-72B9476E5A3F"
-            shouldBeEnabled = "Yes"
+            uuid = "3EFF5D89-C93E-4411-A4FB-3C6FA8D51803"
+            shouldBeEnabled = "No"
             ignoreCount = "0"
             continueAfterRunningActions = "No"
-            filePath = "LMSApp/Core/Network/APIClient.swift"
+            filePath = "LMSApp/Features/Auth/Views/Auth/ResetPassword.swift"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "45"
-            endingLineNumber = "45"
-            landmarkName = "request(method:path:body:headers:)"
-            landmarkType = "7">
+            startingLineNumber = "31"
+            endingLineNumber = "31"
+            landmarkName = "body"
+            landmarkType = "24">
          </BreakpointContent>
       </BreakpointProxy>
    </Breakpoints>
