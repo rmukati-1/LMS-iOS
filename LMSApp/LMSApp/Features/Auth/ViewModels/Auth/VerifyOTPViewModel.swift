@@ -57,8 +57,13 @@ final class VerifyOTPViewModel: AuthViewModel {
             if let bannerCenter = bannerCenter {
                 bannerCenter.show(SuccessBanners.otpSent)
             }
-        } catch {
-            errorMessage = error.localizedDescription
+        }  catch {
+            let mapper = APIErrorBanner()
+            let result = mapper.mapToBanner(error)
+            errorMessage = result.title
+            if let bannerCenter = bannerCenter {
+                bannerCenter.show(result)
+            }
         }
     }
     func startResendCooldown(seconds: Int) {
